@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יוצאים לטיול - מסכי האפליקציה</title>
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#23332b;--muted:#66756c;--main:#2f7d5b;--soft:#e3f0e8;--sun:#f2a93b;--line:#ddd6c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+header{background:var(--main);color:#fff;padding:12px 16px;font-weight:700;font-size:1.2rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit}
+nav button.on{background:var(--main);color:#fff;border-color:var(--main)}
+main{max-width:1040px;margin:auto;padding:16px}
+section{display:none} section.on{display:block}
+h2{margin:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+label{display:block;font-weight:600;margin-bottom:10px}
+input,select{display:block;width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:9px;margin-top:4px;background:#fff}
+input[type=checkbox]{display:inline;width:20px;height:20px;margin:0 0 0 8px;vertical-align:middle}
+.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--main);border:1px solid var(--main)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.chips span{display:inline-block;background:var(--soft);border-radius:20px;padding:5px 12px;margin:0 0 8px 6px}
+.muted{color:var(--muted);font-size:.9rem}
+.warn{border:3px solid #c40000;background:#ffecec;color:#a00000}
+.warn h2{color:#c40000}
+.steps li{margin-bottom:6px}
+.map{background:#bfe3f0;border-radius:14px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto;max-height:460px}
+ul.check{list-style:none;padding:0;margin:0} ul.check li{padding:5px 0;border-bottom:1px dashed var(--line)}
+@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>🏕️ יוצאים לטיול</header>
+<nav id="nav"></nav>
+<main>
+
+<section data-name="היכרות">
+  <div class="card" style="text-align:center">
+    <div style="font-size:3rem">🚗🌳⛺</div>
+    <h2>מתכננים טיול משפחתי בכמה דקות</h2>
+    <p>איפה לישון, מה לעשות, מה לאכול, מה לארוז ומה לקנות.</p>
+    <p class="muted">1 מתוך 3 · ● ○ ○</p>
+    <p class="muted">מסך 2: כדאי להכין גילאים, תקציב ויעד. מסך 3: המחירים והזמינות הם הערכה בלבד.</p>
+    <button class="btn" data-go="1">הבא</button> <button class="btn ghost" data-go="1">דלג</button>
+  </div>
+</section>
+
+<section data-name="כניסה">
+  <div class="card" style="text-align:center">
+    <h2>כניסה</h2>
+    <p>כדי לשמור את פרטי המשפחה והטיולים שלכם.</p>
+    <p><button class="btn" data-go="2">התחברות עם Google</button></p>
+    <p class="muted">נשמרים: כתובת המייל, גילאי בני המשפחה, עיר המוצא והטיולים. אפשר למחוק את פרטי המשפחה והטיולים בכל רגע.</p>
+  </div>
+</section>
+
+<section data-name="המשפחה">
+  <h2>מי יוצא לטיול?</h2>
+  <p class="muted">הפרטים נשמרו מהפעם הקודמת. נשארו לכם 2 תכנונים בחינם.</p>
+  <div class="grid two">
+    <div class="card">
+      <div class="chips"><span>מבוגר 45</span><span>מבוגרת 43</span><span>בן 16</span><span>בת 13</span><span>בן 10</span><span>בת 9</span><span>בן 7</span><span>בת 4</span></div>
+      <label>הוספת בן משפחה (גיל)<input type="number" step="0.5" placeholder="7"></label>
+    </div>
+    <div class="card">
+      <label>מאיפה יוצאים?<input value="עיר לדוגמה"></label>
+      <label>לאן בארץ?<select id="dest"><option>הגליל העליון</option><option>ים המלח</option><option>אילת</option><option value="beyond">גוש עציון (מעבר לקו הירוק)</option></select></label>
+      <label>תאריכים<input type="date"></label>
+      <label>מספר לילות<input type="number" value="2"></label>
+      <label>תקציב כולל (₪)<input type="number" value="4500"></label>
+    </div>
+  </div>
+  <button class="btn" data-go="3">המשך</button>
+</section>
+
+<section data-name="העדפות">
+  <h2>מה אתם אוהבים?</h2>
+  <div class="grid three">
+    <div class="card"><b>לינה</b><br><label><input type="checkbox" checked>צימר</label><label><input type="checkbox">מלון</label><label><input type="checkbox">קמפינג</label></div>
+    <div class="card"><b>פעילויות</b><br><label><input type="checkbox" checked>מסלולי הליכה</label><label><input type="checkbox" checked>מים ורחצה</label><label><input type="checkbox">רפטינג</label><label><input type="checkbox">חדר בריחה</label></div>
+    <div class="card"><b>אוכל</b><label>צהריים<select><option>מבשלים בטיול</option><option>מכינים מראש</option><option>אוכלים בחוץ</option></select></label><label>ערב<select><option>אוכלים בחוץ</option><option>מבשלים בטיול</option><option>מכינים מראש</option></select></label><label>כשרות<input placeholder="למשל: מהדרין"></label></div>
+  </div>
+  <button class="btn" data-go="4">המשך</button>
+</section>
+
+<section data-name="מתכונים">
+  <h2>מה נבשל?</h2>
+  <div class="grid three">
+    <div class="card"><h3>פסטה עם טונה</h3><p class="muted">30 דקות · סיר אחד</p><label><input type="checkbox" checked>בוחרים</label></div>
+    <div class="card"><h3>נקניקיות בלחמניה</h3><p class="muted">15 דקות · מחבת</p><label><input type="checkbox" checked>בוחרים</label></div>
+    <div class="card"><h3>תבשיל עוף ואורז</h3><p class="muted">60 דקות · סיר גדול</p><label><input type="checkbox">בוחרים</label></div>
+  </div>
+  <button class="btn" id="build">תכננו לי טיול</button>
+  <div class="card" style="margin-top:12px"><b>הסוכן עובד...</b><ul class="steps"><li>✅ מחפש מקומות לינה ל-8</li><li>✅ בודק גיל מינימלי לפעילויות</li><li>🔄 העלות גבוהה מהתקציב, מחפש חלופה</li><li>⏳ מחשב מסלול נסיעה</li></ul></div>
+</section>
+
+<section data-name="אזהרה">
+  <div class="card warn">
+    <h2>⚠️ אזהרה</h2>
+    <p><b>חלק מהטיול נמצא ביהודה ושומרון. יש לבדוק בזהירות את המצב הביטחוני לפני היציאה.</b></p>
+    <p style="font-size:1.25rem"><b>אין להסתמך על המסלולים באפליקציה לצורך נהיגה.</b></p>
+    <p>הכניסה לשטחי A אסורה לישראלים על פי חוק.</p>
+    <label><input type="checkbox" id="agree">קראתי והבנתי</label>
+    <button class="btn" id="go" data-go="6" disabled>המשך</button>
+  </div>
+  <p class="muted">מוצג רק כשיעד, עצירה או מסלול מעבר לקו הירוק.</p>
+</section>
+
+<section data-name="התוכנית">
+  <h2>הטיול שלכם לגליל העליון</h2>
+  <p class="muted">דוגמה להמחשה. השמות והמחירים בדויים.</p>
+  <div class="grid two">
+    <div class="map">
+      <svg viewBox="0 0 320 420" role="img" aria-label="מפה מאוירת">
+        <path d="M150 20 L235 25 L228 110 L215 200 L225 260 L185 400 L165 395 L120 250 L130 170 Z" fill="#f6e7b4" stroke="#8a7a45" stroke-width="3"/>
+        <path d="M160 260 Q150 190 172 140 T200 55" fill="none" stroke="#d9480f" stroke-width="4" stroke-dasharray="9 7"/>
+        <g font-size="15" text-anchor="middle"><text x="160" y="270" font-size="28">🏠</text><text x="160" y="292">הבית</text><text x="172" y="145" font-size="26">🚙</text><text x="205" y="55" font-size="28">⛺</text><text x="190" y="80">צימר</text><text x="180" y="100" font-size="22">🌊</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="card"><b>יום 1</b><ol class="steps"><li>יציאה מהבית 08:00</li><li>🥾 מסלול מים קל (מתאים מגיל 5)</li><li>🛏️ צימר לדוגמה, ₪1,800 ל-2 לילות</li></ol></div>
+      <div class="card"><b>יום 2</b><ol class="steps"><li>🛒 קניות במכולת ליד הצימר</li><li>🚣 רפטינג. <b>בת 4 לא יכולה להשתתף</b>, הוצעה חלופה</li><li>🍲 ארוחת צהריים מבשלים</li></ol></div>
+      <div class="card"><b>עלות משוערת: ₪4,120 מתוך ₪4,500</b></div>
+      <button class="btn" data-go="7">לרשימות</button> <button class="btn ghost">שינוי: פחות נסיעות</button>
+    </div>
+  </div>
+</section>
+
+<section data-name="רשימות">
+  <h2>מה לארוז ומה לקנות</h2>
+  <div class="grid two">
+    <div class="card"><b>ציוד חיוני</b><ul class="check"><li><input type="checkbox">ערכת עזרה ראשונה</li><li><input type="checkbox">כובעים וקרם הגנה</li><li><input type="checkbox">בגדים להחלפה ובגדי ים</li><li><input type="checkbox">מטענים</li></ul></div>
+    <div class="card"><b>ציוד בישול</b><ul class="check"><li><input type="checkbox">סיר, גזייה ובלון גז</li><li><input type="checkbox">גפרורים, שמן, מלח ופלפל</li><li><input type="checkbox">כף בישול, סכין, קרש חיתוך</li><li><input type="checkbox">כלים חד-פעמיים</li></ul></div>
+    <div class="card"><b>קונים לפני היציאה</b><ul class="check"><li><input type="checkbox">טונה ×6</li><li><input type="checkbox">פסטה 1.5 ק"ג</li><li><input type="checkbox">בצל, תבלינים</li><li><input type="checkbox">נקניקיות (בצידנית)</li></ul></div>
+    <div class="card"><b>קונים שם, מיום 2</b><p class="muted">🛒 מכולת לדוגמה, 5 דקות מהצימר</p><ul class="check"><li><input type="checkbox">מוצרי חלב</li><li><input type="checkbox">לחם ולחמניות</li><li><input type="checkbox">ירקות ואבטיח</li><li><input type="checkbox">מים</li></ul></div>
+  </div>
+</section>
+<section data-name="הטיולים שלי">
+  <h2>הטיולים שלי</h2>
+  <p class="muted">השתמשתם ב-1 מתוך 2 תכנונים בחינם.</p>
+  <div class="card"><b>הגליל העליון</b><p class="muted">3 ימים · ₪4,120 · דוגמה</p><button class="btn" data-go="6">פתיחה</button></div>
+  <button class="btn ghost" data-go="2">טיול חדש</button> <button class="btn ghost" data-go="9">טיול שלישי (אחרי הניסיון)</button> <button class="btn ghost">מחיקת הנתונים שלי</button>
+</section>
+<section data-name="תשלום">
+  <div class="card" style="text-align:center">
+    <div style="font-size:3rem">🚧</div>
+    <h2>בבנייה</h2>
+    <p>ניצלתם את שני תכנוני הטיול של תקופת הניסיון.</p>
+    <p>רוצים להמשיך? כתבו לי:</p>
+    <p><a href="mailto:missshlomi@gmail.com" dir="ltr">missshlomi@gmail.com</a></p>
+    <button class="btn ghost" data-go="8">לטיולים שלי</button>
+  </div>
+</section>
+</main>
+<script>
+const S=[...document.querySelectorAll('section')],nav=document.getElementById('nav');
+function go(i){S.forEach((s,n)=>s.classList.toggle('on',n==i));[...nav.children].forEach((b,n)=>b.classList.toggle('on',n==i));scrollTo(0,0)}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.name;b.onclick=()=>go(i);nav.appendChild(b)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+document.getElementById('agree').onchange=e=>document.getElementById('go').disabled=!e.target.checked;
+document.getElementById('build').onclick=()=>go(document.getElementById('dest').value==='beyond'?5:6);
+go(0);
+</script>
+</body>
+</html>
