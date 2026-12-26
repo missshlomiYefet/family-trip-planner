@@ -56,7 +56,7 @@ The model decides which tool to use and when. The safety and limit checks are or
 | `trip_runs` | `trip_id` | messages (conversation with the model), updated_at |
 | `trip_checks` | `trip_id`, `item_id` | user_id, checked_at |
 | `consents` | `id` | user_id, trip_id, warning_version, accepted_at |
-| `daily_usage` | `date` | plans_started, cost_usd |
+| `daily_usage` | `day` | plans_started, cost_usd |
 | `place_cache` | `query` | result, fetched_at |
 
 Rules (row level security):
