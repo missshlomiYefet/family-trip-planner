@@ -2,3 +2,4 @@
 *.bkp
 *.pdf
 node_modules/
+scripts/last-result.json

@@ -37,6 +37,9 @@ const u = data.usage;
   const input = u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0);
   const cost = (input * 2 + u.output_tokens * 10) / 1e6 + searches * 0.01;
   console.log(data.content.filter((b) => b.type === 'text').map((b) => b.text).join(''));
+  // Saved next to the script (ignored by Git) to see why a search failed. It holds no key.
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync(new URL('last-result.json', import.meta.url), JSON.stringify({ seconds, searches, usage: u, stop_reason: data.stop_reason, content: data.content }, null, 2));
   console.log('\n--- RESULT (copy from here) ---');
   console.log({ seconds: Number(seconds), stop_reason: data.stop_reason, searches, input_tokens: input, output_tokens: u.output_tokens, approx_cost_usd: Number(cost.toFixed(3)) });
 }

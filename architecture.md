@@ -160,4 +160,17 @@ Source: OpenStreetMap, license ODbL 1.0 (credit OpenStreetMap; changed copies of
 - These shapes are a safety aid, not a guarantee. The warning text stays.
 
 ### Time of one AI call
-**Not measured yet.** Run `node scripts/time-search.mjs` and record the result here.
+Measured twice from the owner's computer with `scripts/time-search.mjs` (Sonnet 5.6, medium effort, up to 3 searches):
+
+| Run | Seconds | Input tokens | Output tokens | About | Result |
+|---|---|---|---|---|---|
+| 1 | 13.7 | 26,939 | 1,441 | $0.10 | Found nothing (cause not saved) |
+| 2 | 26.9 | 69,590 | 3,244 | $0.20 | 3 places, some with prices |
+
+**Time is fine:** well under the 150-second limit. To confirm from inside a Supabase function.
+
+What run 2 showed, to handle when building:
+- **Cost is probably higher than section 5 estimates.** One step used about a quarter of the estimated input tokens for a whole plan. Re-measure on a full plan before trusting the $1 figure or the cost limit.
+- **Links led to list pages,** not to each place. The agent needs a further step that opens and checks each place.
+- **The search filtering code the model wrote failed partway,** which wastes tokens. Compare with the basic web search tool.
+- **The answer addressed the reader in masculine Hebrew.** The instructions must ask for plural or neutral wording.
