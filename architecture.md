@@ -49,17 +49,26 @@ The model decides which tool to use and when. The safety and limit checks are or
 
 | Table | Key | Main columns |
 |---|---|---|
-| `users` | `id` (Supabase user id) | email (unique), plan_limit (default 2), plans_used, created_at |
-| `family_members` | `id` | user_id, age, adult or child |
-| `profiles` | `user_id` | home_town, kosher, preferences |
-| `trips` | `id` | user_id, request, plan, status, changes_used, ai_calls, cost, created_at |
-| `trip_runs` | `trip_id` | conversation with the model (server only) |
+| `accounts` | `user_id` (Supabase user id) | email (unique), plan_limit (default 2), plans_used, created_at |
+| `profiles` | `user_id` | home_town, kosher, preferences, onboarding_done, updated_at |
+| `family_members` | `id` | user_id, birth_year |
+| `trips` | `id` | user_id, destination, start_date, nights, budget_ils, request, plan, status, changes_used, ai_calls, cost_usd, created_at |
+| `trip_runs` | `trip_id` | messages (conversation with the model), updated_at |
+| `trip_checks` | `trip_id`, `item_id` | user_id, checked_at |
 | `consents` | `id` | user_id, trip_id, warning_version, accepted_at |
-| `daily_usage` | `date` | plans_started, cost |
+| `daily_usage` | `date` | plans_started, cost_usd |
+| `place_cache` | `query` | result, fetched_at |
 
 Rules (row level security):
-- A user can read and edit only their own `family_members` and `profiles`, and read only their own `trips` and `consents`.
-- Only the function can write `plan_limit`, `plans_used`, `trips`, `consents`, `daily_usage`, and read `trip_runs`.
+- A user can read, change and delete only their own `profiles`, `family_members` and `trip_checks`.
+- A user can only read their own `accounts`, `trips` and `consents`. Only the function writes them.
+- `trip_runs`, `daily_usage` and `place_cache` are for the function only.
+
+Notes:
+- `accounts` is separate from `profiles` so that users cannot change their own free-trial count.
+- "Delete my data" removes profiles, family members, trips and ticks. `accounts` stays.
+- Each list item in a saved plan has a permanent id, so a tick stays on the right item after a change.
+- Ages are calculated from `birth_year` for the trip date, using the safer age (spec.md).
 
 ## 5. Model
 
