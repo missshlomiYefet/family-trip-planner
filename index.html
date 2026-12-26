@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>יוצאים לטיול</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>🏕️ יוצאים לטיול</header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <section class="card" data-screen="signin" hidden>
+      <h1>כניסה</h1>
+      <p>כדי לשמור את פרטי המשפחה והטיולים שלכם.</p>
+      <button id="google">התחברות עם Google</button>
+      <p class="muted">נשמרים: כתובת המייל, שנות הלידה של בני המשפחה, עיר המוצא והטיולים.</p>
+    </section>
+    <section class="card" data-screen="home" hidden>
+      <h1>ברוכים הבאים</h1>
+      <p id="email" dir="ltr"></p>
+      <p id="plans"></p>
+      <p class="muted">תכנון הטיולים עדיין בבנייה.</p>
+      <button id="signout" class="ghost">התנתקות</button>
+    </section>
+    <noscript>צריך להפעיל JavaScript.</noscript>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
