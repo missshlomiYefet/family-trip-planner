@@ -7,7 +7,7 @@ const root = new URL('../', import.meta.url);
 
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';
-  if (!/^(index\.html|(js|css)\/[\w-]+\.(js|css))$/.test(path)) return res.writeHead(404).end('Not found');
+  if (!/^((index|about|privacy|terms)\.html|(js|css)\/[\w-]+\.(js|css))$/.test(path)) return res.writeHead(404).end('Not found');
   try {
     const body = await readFile(new URL(path, root));
     res.writeHead(200, { 'content-type': `${types[path.split('.').pop()]}; charset=utf-8` }).end(body);
