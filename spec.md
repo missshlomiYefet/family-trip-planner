@@ -19,7 +19,7 @@ Numbers marked (proposed) are not yet confirmed.
 3. Show the plan: a day-by-day schedule with a map of Israel and the driving route between stops.
 
 ### Inputs
-- Family members and the age of each one
+- Family members, adults and children, with the **year of birth** of each one (no names, no full date of birth)
 - Home address or town (starting point)
 - Destination area in Israel
 - Dates or number of days and nights
@@ -29,6 +29,14 @@ Numbers marked (proposed) are not yet confirmed.
 - Food preference per meal: eat out, prepare in advance, or cook on the trip
 - Kosher and dietary needs (proposed)
 - Trip includes Shabbat or a holiday (derived from dates, proposed)
+
+### Ages from birth years
+- Ages are calculated for the date of the trip, so they update by themselves.
+- A birth year gives two possible ages. The app assumes the **safer** one: the younger for a minimum age, the older for a maximum age.
+- When a child is near an activity's age limit, the plan says so and asks the parent to check, for example "מגיל 8, בדקו שהילד כבר בן 8".
+
+### Ticking the lists
+Ticks on the packing and shopping lists are saved and show on every device.
 
 ### Food flow
 - If the family cooks, the agent suggests recipes and the user chooses.
@@ -93,7 +101,7 @@ Family details are saved after the first time, so a returning user does not ente
 |---|---|---|---|
 | Claude API key | Server secret | Until replaced | Yes. Never reaches the browser or the repo |
 | Email (from Google) | Database | While the account exists | Yes |
-| Family members' ages, home town | Database | Until the user deletes them | Yes (children's details) |
+| Family members' birth years, home town | Database | Until the user deletes them | Yes (children's details) |
 | Trip history | Database | Until the user deletes it | Yes |
 | Warning consent | Database | 1 year (proposed) | Low |
 
@@ -139,7 +147,7 @@ It never invents a price, link or age limit. If it cannot find one, it says "ל�
 1. The first visit shows onboarding; it can be skipped.
 2. The whole app reads in Hebrew, right to left.
 3. It works on a phone width and a desktop width without sideways scrolling.
-4. A family of 8 with different ages can be entered.
+4. A family of 8 can be entered by birth year, and next year the ages have updated by themselves.
 5. Every activity in the plan fits the youngest child, or says who cannot join.
 6. The estimated total is in ₪ and is not above the budget, or the app says why it cannot be.
 7. A destination beyond the Green Line shows the red warning; one inside does not.
@@ -153,3 +161,5 @@ It never invents a price, link or age limit. If it cannot find one, it says "ל�
 15. A third trip plan by the same user opens the payment page with "בבנייה" and the contact email.
 16. One user cannot see another user's data.
 17. Without signing in, no screen beyond onboarding and sign-in can be reached.
+18. A child near an activity's age limit is flagged, never assumed to be old enough.
+19. A ticked list item is still ticked after signing in on another device.
