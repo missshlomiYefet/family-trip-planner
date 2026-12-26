@@ -1,0 +1,12 @@
+{
+  "name": "family-trip-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}
