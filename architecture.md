@@ -127,8 +127,37 @@ This is why the agent runs as many short steps instead of one long request: a fu
 | 2026-12-25 | No generated images | No second paid key | A paid version |
 | 2026-12-25 | Free map services | No extra key; enough for a demo | Real traffic: their usage rules limit heavy use |
 
-## 10. To verify before building
-- A single AI call with web search finishes well within 150 seconds.
-- The free route and place services allow our use and cover יהודה ושומרון well enough.
-- A source for the Green Line and Area A shapes, and its license.
-- Google sign-in works for an account that was not added as a test user.
+## 10. Verification results (issue #3, 2026-12-26)
+
+Tried from the owner's computer, not yet from a Supabase function.
+
+### Place search, routes, stores
+- Place search (Nominatim) found towns in the north, south, Golan and Judea and Samaria. It did not find "שמורת הבניאס" or "שמורת טבע בניאס", only "בניאס". The agent must handle "not found" and retry with a shorter name.
+- Routes (OSRM demo server) worked in all regions.
+- Store search (Overpass) found supermarkets or grocery shops within 8 km of every test point (between 2 and 179).
+
+### Rules of the free services
+| Service | Rules that affect us |
+|---|---|
+| Nominatim | At most 1 request a second, a User-Agent that names the app, cached results, no autocomplete |
+| OSRM demo server | At most 1 request a second, **non-commercial use only**, no uptime guarantee |
+| OpenStreetMap tiles | Visible "© OpenStreetMap contributors", no bulk or offline download |
+
+**A paid version needs another routing service** (or our own). The current payment page collects no money.
+
+### Boundaries
+Source: OpenStreetMap, license ODbL 1.0 (credit OpenStreetMap; changed copies of the data keep the same license).
+
+| Relation | What it covers in our tests | Use |
+|---|---|---|
+| `1613659` (named West Bank) | The Palestinian-run cities (Areas A and B) | No stops here; warn if a route enters |
+| `3791785` (Area C) | Settlements and the roads in Area C | With the one above: "beyond the Green Line" |
+
+- **Neither shape alone is the Green Line.** The first version of the test used only `1613659` and marked Ariel as inside it.
+- Combined, 13 test points were classified as expected. East Jerusalem and the Golan are counted as inside, as proposed; still to be confirmed.
+- No Area A shape on its own was found in OpenStreetMap, so the app avoids Areas A **and** B. OCHA has an A/B/C file, but it dates to 2004 and its license terms could not be read, so it is not used.
+- A drive from Beit Shean to Ein Gedi (road 90) goes beyond the line, so it shows the warning.
+- These shapes are a safety aid, not a guarantee. The warning text stays.
+
+### Time of one AI call
+**Not measured yet.** Run `node scripts/time-search.mjs` and record the result here.
