@@ -1,0 +1,30 @@
+# Costs money, so it runs only when the agent or the cases change, or by hand.
+name: evals
+on:
+  pull_request:
+    paths: ['agent/**', 'evals/cases.json', 'evals/grader.js', 'evals/run.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: eval-results
+          path: |
+            evals/last-run.md
+            evals/history.csv
+          if-no-files-found: ignore

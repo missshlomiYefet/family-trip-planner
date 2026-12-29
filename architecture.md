@@ -45,6 +45,11 @@ The function keeps the conversation with the model. The browser sends only the t
 
 The model decides which tool to use and when. The safety and limit checks are ordinary code, so the model cannot skip them: `save_plan` refuses a plan that fails them.
 
+### Built so far (agent/)
+A first version of the loop with two tools: `search_places` (saved results in the evals; live search and maps are not connected yet) and `save_plan`, which runs the checks in `agent/checks.js`. It runs from the evals, not yet from the app.
+
+Evals: `npm run evals` runs the 10 cases in `evals/cases.json`. Facts are checked by code, Hebrew wording by `claude-haiku-5-5`. A run stops at $1. GitHub runs them when the agent or the cases change.
+
 ## 4. Storage (Supabase Postgres)
 
 | Table | Key | Main columns |
