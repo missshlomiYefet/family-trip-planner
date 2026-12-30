@@ -149,3 +149,11 @@ test('signed-in users cannot call the counting functions directly', async () => 
   await assert.rejects(rpc('start_trip', { p_user: A, p_request: {} }), /permission denied/);
   await db.exec('reset role');
 });
+
+test('the search tool sends no location: the API refuses Israel', async () => {
+  const { tripId } = await start();
+  const client = fakeClient([{ stop_reason: 'pause_turn', content: [] }]);
+  await next(tripId, client);
+  assert.equal(client.sent[0].tools[0].name, 'web_search');
+  assert.equal(client.sent[0].tools[0].user_location, undefined);
+});
