@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runAgent } from '../agent/agent.js';
 import { checkPlan, tripDates } from '../agent/checks.js';
-import { grade } from '../evals/grader.js';
+import { grade, judgeWording } from '../evals/grader.js';
 import { costUsd } from '../evals/cost.js';
 
 const cases = JSON.parse(readFileSync(new URL('../evals/cases.json', import.meta.url), 'utf8'));
@@ -80,4 +80,11 @@ test('the grader fails a plan that should have been refused', () => {
 
 test('cost counts tokens by model', () => {
   assert.equal(costUsd([{ model: 'claude-sonnet-5-6', input_tokens: 1e6, output_tokens: 1e6 }]), 12);
+});
+
+test('the wording judge gives its reason before its verdict', async () => {
+  let asked;
+  const client = { messages: { create: async (request) => { asked = request; return { model: 'claude-haiku-5-5', stop_reason: 'end_turn', usage: {}, content: [{ type: 'text', text: '{"reason":"ok","pass":true}' }] }; } } };
+  await judgeWording(client, 'תשובה', 'rules');
+  assert.deepEqual(Object.keys(asked.output_config.format.schema.properties), ['reason', 'pass']);
 });
