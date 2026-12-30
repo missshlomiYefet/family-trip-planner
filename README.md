@@ -2,7 +2,7 @@
 
 An AI agent that plans a family trip in Israel: places to sleep, activities that fit the children's ages, food, packing and shopping lists, and a map. The app is in Hebrew.
 
-**Status:** sign-in is live and a first version of the agent is tested by evals. The trip screens are not built yet.
+**Status:** sign-in and trip planning with real web search are live. Maps and the packing and shopping lists are not built yet.
 
 | Stage | Where |
 |---|---|
