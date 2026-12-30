@@ -2,7 +2,7 @@
 
 2026-12-30 · claude-sonnet-5-6 (effort medium), wording judged by claude-haiku-5-5
 
-10 of 10 passed · 54199 input and 13172 output tokens · about $0.139
+10 of 10 passed · 50241 input and 11851 output tokens · about $0.159
 
 | Case | What it checks | Result |
 |---|---|---|
