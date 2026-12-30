@@ -1,35 +1,14 @@
 // The trip agent: the model picks a tool, the code runs it, until the model answers.
 import { readFileSync } from 'node:fs';
 import { checkPlan } from './checks.js';
+import { SEARCH_PLACES, SAVE_PLAN } from './tools.js';
 
 export const MODEL = 'claude-sonnet-5-6';
 export const EFFORT = 'medium';
 export const SYSTEM = readFileSync(new URL('prompt.md', import.meta.url), 'utf8');
 const MAX_CALLS = 8;
 
-const object = (properties) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
-const string = { type: 'string' };
-export const TOOLS = [
-  {
-    name: 'search_places',
-    description: 'Lists places to sleep, visit and eat for this trip, with price, minimum age, closed days and driving minutes from home.',
-    strict: true,
-    input_schema: object({ query: string }),
-  },
-  {
-    name: 'save_plan',
-    description: 'Checks the plan and saves it. Returns the problems to fix when it fails a check.',
-    strict: true,
-    input_schema: object({
-      days: { type: 'array', items: object({
-        date: string,
-        stops: { type: 'array', items: object({ placeId: string, notJoining: { type: 'array', items: { type: 'integer' } }, ageNote: string }) },
-      }) },
-      overBudgetReason: string,
-      summary: string,
-    }),
-  },
-];
+export const TOOLS = [SEARCH_PLACES, SAVE_PLAN];
 
 // search(query) returns places: saved results in the evals, live search in the app.
 export async function runAgent({ client, request, search }) {

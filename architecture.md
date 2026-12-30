@@ -50,6 +50,9 @@ A first version of the loop with two tools: `search_places` (saved results in th
 
 Evals: `npm run evals` runs the 10 cases in `evals/cases.json`. Facts are checked by code, Hebrew wording by `claude-haiku-5-5`. A run stops at $1. GitHub runs them when the agent or the cases change.
 
+### The website's version (`agent/live.js`, `supabase/functions/plan-trip`)
+The same instructions, plan shape and checks, with three tools: web search, `record_places` and `save_plan`. A place is accepted only if its link came from the search and it is inside the Green Line. Prices, ages, opening days and driving times are what the model read or estimated. One AI call per step. The limits are counted in the database (`supabase/migrations/0002_planning.sql`). Not live yet. The evals cover the shared instructions and checks, not the web search part.
+
 ## 4. Storage (Supabase Postgres)
 
 | Table | Key | Main columns |
@@ -103,7 +106,8 @@ One plan with about 25 searches, 300,000 input tokens and 20,000 output tokens: 
 | Change requests per plan | 5 | Function |
 | AI calls per plan | 30 | Function |
 | Cost per plan | about $2.50 (≈ ₪8) | Function, from the token counts |
-| New plans per day, all users | 10 | Function |
+| New plans per day, all users | 10 | Database |
+| Tries per user per day, failed ones included | 4 | Database |
 | Total spend | set by the owner | Spending limit in the Claude account |
 
 A "too many requests" answer from Claude: wait and retry, and show "רגע, מנסים שוב". A plan that fails because of the app is not counted.

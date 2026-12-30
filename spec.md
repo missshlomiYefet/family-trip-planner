@@ -115,6 +115,7 @@ Each user can see only their own data. No names of family members are asked for.
 - Cost per plan: stop at about ₪8 of API use and tell the user.
 - Web searches per plan: 25.
 - All users together: 10 new plans a day.
+- One user: 4 tries a day, failed ones included.
 - Family size: 1 to 15. Trip length: 1 to 5 days.
 
 ## 9. Agent behavior

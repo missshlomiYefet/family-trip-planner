@@ -1,0 +1,3 @@
+# The function checks the sign-in token itself (see functions/plan-trip/index.ts).
+[functions.plan-trip]
+verify_jwt = false

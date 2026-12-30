@@ -11,7 +11,7 @@ export const MAX_PEOPLE = 15;
 // values: the form as typed. today: "YYYY-MM-DD". Returns the request, or the messages to show.
 export function readRequest(values, today) {
   const errors = [];
-  const from = (values.from ?? '').trim();
+  const from = String(values.from ?? '').trim().slice(0, 60);
   if (!from) errors.push('כתבו מאיפה יוצאים.');
   if (!DESTINATIONS.includes(values.destination)) errors.push('בחרו יעד.');
 
@@ -26,7 +26,7 @@ export function readRequest(values, today) {
   const budgetNis = Number(values.budget);
   if (!Number.isInteger(budgetNis) || budgetNis <= 0) errors.push('כתבו תקציב בשקלים, במספר שלם.');
 
-  const typed = (values.birthYears ?? '').split(/[\s,]+/).filter(Boolean);
+  const typed = String(values.birthYears ?? '').split(/[\s,]+/).filter(Boolean);
   const birthYears = typed.map(Number);
   const thisYear = Number(today.slice(0, 4));
   if (!birthYears.length) errors.push('כתבו את שנות הלידה של כל מי שיוצאים לטיול.');
@@ -45,7 +45,7 @@ export function readRequest(values, today) {
     errors,
     request: {
       from, destination: values.destination, startDate, days, budgetNis, birthYears,
-      sleeping: days > 1 ? sleeping : [], activities, food, wishes: (values.wishes ?? '').trim(),
+      sleeping: days > 1 ? sleeping : [], activities, food, wishes: String(values.wishes ?? '').trim().slice(0, 300),
     },
   };
 }
