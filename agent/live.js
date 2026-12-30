@@ -37,7 +37,8 @@ const RECORD_PLACES = {
 };
 
 export const LIVE_TOOLS = [
-  { type: 'web_search_20250305', name: 'web_search', max_uses: 3, user_location: { type: 'approximate', country: 'IL', timezone: 'Asia/Jerusalem' } },
+  // No user_location: web search refuses the country code IL, which fails the whole call.
+  { type: 'web_search_20250305', name: 'web_search', max_uses: 3 },
   RECORD_PLACES,
   SAVE_PLAN,
 ];
