@@ -51,7 +51,7 @@ A first version of the loop with two tools: `search_places` (saved results in th
 Evals: `npm run evals` runs the 10 cases in `evals/cases.json`. Facts are checked by code, Hebrew wording by `claude-haiku-5-5`. A run stops at $1. GitHub runs them when the agent or the cases change.
 
 ### The website's version (`agent/live.js`, `supabase/functions/plan-trip`)
-The same instructions, plan shape and checks, with three tools: web search, `record_places` and `save_plan`. A place is accepted only if its link came from the search and it is inside the Green Line. Prices, ages, opening days and driving times are what the model read or estimated. One AI call per step. The limits are counted in the database (`supabase/migrations/0002_planning.sql`). Not live yet. The evals cover the shared instructions and checks, not the web search part.
+The same instructions, plan shape and checks, with three tools: web search, `record_places` and `save_plan`. A place is accepted only if its link came from the search and it is inside the Green Line. Prices, ages, opening days and driving times are what the model read or estimated. One AI call per step. The limits are counted in the database (`supabase/migrations/0002_planning.sql`). Live since 2026-12-30. The evals cover the shared instructions and checks, not the web search part.
 
 ## 4. Storage (Supabase Postgres)
 
@@ -88,7 +88,16 @@ Notes:
 | Web searches | up to 3 per call, 25 per plan | Keeps each call short and the cost bounded |
 | Caching | instructions and history cached | Every call resends the history |
 
-### Cost (estimate, not measured yet)
+### First real plan (2026-12-30)
+One day, four people: 3 AI calls, 34 seconds, $0.17, 27 links seen, 2 places used. One run only.
+What was wrong with it:
+- A pool with separate hours for men and women was offered to a family that had not asked for it.
+- The pool's source was a 2025 news roundup of pool prices, not the pool's own page.
+- The day had only two stops.
+
+A first try failed because web search refuses the country code IL in `user_location`; it is no longer sent.
+
+### Cost (estimate before the first run)
 Prices from Anthropic's pricing page, December 2026: Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens; web search costs $10 per 1,000 searches.
 
 One plan with about 25 searches, 300,000 input tokens and 20,000 output tokens: about $0.25 + $0.60 + $0.20 = **about $1**, less with caching. Measure on the first real runs and update this number.

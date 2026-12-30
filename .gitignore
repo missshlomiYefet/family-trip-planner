@@ -2,4 +2,5 @@
 *.bkp
 *.pdf
 node_modules/
+supabase/.temp/
 scripts/last-result.json
