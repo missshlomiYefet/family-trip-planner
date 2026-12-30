@@ -21,7 +21,31 @@
       <p id="email" dir="ltr"></p>
       <p id="plans"></p>
       <p class="muted">תכנון הטיולים עדיין בבנייה.</p>
+      <p><a href="#request">תכנון טיול</a></p>
       <button id="signout" class="ghost">התנתקות</button>
+    </section>
+    <section class="card text" data-screen="request" hidden>
+      <h1>לאן נוסעים?</h1>
+      <form id="trip" novalidate>
+        <label>מאיפה יוצאים?<input name="from" autocomplete="address-level2"></label>
+        <label>לאן בארץ?<select name="destination"><option value="">בחרו יעד</option></select></label>
+        <label>תאריך יציאה<input name="startDate" type="date"></label>
+        <label>מספר ימים<input name="days" type="number" min="1" max="5" inputmode="numeric"></label>
+        <label>תקציב כולל (₪)<input name="budget" type="number" min="1" inputmode="numeric"></label>
+        <label>שנות לידה של כל מי שיוצאים<input name="birthYears" placeholder="למשל: 1985, 1987, 2016" inputmode="text"></label>
+        <fieldset id="sleeping"><legend>איפה ישנים? (לטיול של יותר מיום)</legend></fieldset>
+        <fieldset id="activities"><legend>מה אוהבים לעשות?</legend></fieldset>
+        <fieldset><legend>אוכל</legend>
+          <label>בוקר<select name="breakfast"></select></label>
+          <label>צהריים<select name="lunch"></select></label>
+          <label>ערב<select name="dinner"></select></label>
+        </fieldset>
+        <label>עוד משהו שחשוב לכם?<textarea name="wishes" rows="2" maxlength="300"></textarea></label>
+        <ul id="problems" role="alert" hidden></ul>
+        <p id="sent" role="status" hidden>הפרטים מלאים. תכנון הטיול עדיין בבנייה, ולכן שום דבר לא נשלח ולא נספר.</p>
+        <button>המשך</button>
+      </form>
+      <p><a href="#home">חזרה</a></p>
     </section>
     <footer><a href="about.html">על האפליקציה</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a></footer>
     <noscript>צריך להפעיל JavaScript.</noscript>

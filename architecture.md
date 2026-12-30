@@ -140,6 +140,7 @@ This is why the agent runs as many short steps instead of one long request: a fu
 | 2026-12-25 | Short steps | The 150-second limit | Moving to a server without that limit |
 | 2026-12-25 | No generated images | No second paid key | A paid version |
 | 2026-12-25 | Free map services | No extra key; enough for a demo | Real traffic: their usage rules limit heavy use |
+| 2026-12-30 | First version offers destinations inside the Green Line only | The warning and saved consent are not built yet | Issue 13 is done |
 
 ## 10. Verification results (issue #3, 2026-12-26)
 
