@@ -4,9 +4,13 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "start": "node scripts/serve.mjs"
+    "start": "node scripts/serve.mjs",
+    "evals": "node evals/run.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.4"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
   }
 }
