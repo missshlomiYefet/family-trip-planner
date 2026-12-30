@@ -1,9 +1,9 @@
-// Fills the choices into the trip form and shows what is missing. Nothing is sent yet.
+// Fills the choices into the trip form and shows what is missing. A full form is handed to onRequest.
 import { readRequest, DESTINATIONS, SLEEPING, ACTIVITIES, FOOD, MEALS } from './request.js';
 
 const localDate = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD
 
-export function setUpRequestForm(form) {
+export function setUpRequestForm(form, onRequest) {
   const field = (name) => form.elements.namedItem(name);
   for (const name of DESTINATIONS) field('destination').add(new Option(name, name));
   for (const meal of MEALS) for (const choice of FOOD) field(meal).add(new Option(choice, choice));
@@ -26,11 +26,11 @@ export function setUpRequestForm(form) {
       activities: data.getAll('activities'),
       food: Object.fromEntries(MEALS.map((meal) => [meal, data.get(meal)])),
     };
-    const { errors } = readRequest(values, localDate());
+    const { errors, request } = readRequest(values, localDate());
     const list = form.querySelector('#problems');
     list.replaceChildren(...errors.map((text) => Object.assign(document.createElement('li'), { textContent: text })));
     list.hidden = !errors.length;
-    form.querySelector('#sent').hidden = errors.length > 0;
-    (errors.length ? list : form.querySelector('#sent')).scrollIntoView({ block: 'nearest' });
+    if (errors.length) list.scrollIntoView({ block: 'nearest' });
+    else onRequest(values, request);
   });
 }
