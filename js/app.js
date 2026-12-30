@@ -1,6 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
 import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
 import { screenFor } from './guard.js';
+import { setUpRequestForm } from './request-form.js';
 
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = (id) => document.getElementById(id);
@@ -42,6 +43,8 @@ $('google').addEventListener('click', async () => {
 });
 
 $('signout').addEventListener('click', () => db.auth.signOut());
+
+setUpRequestForm($('trip'));
 
 let current = null;
 db.auth.onAuthStateChange((_event, session) => {
