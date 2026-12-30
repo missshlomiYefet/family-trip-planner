@@ -20,7 +20,6 @@
       <h1>ברוכים הבאים</h1>
       <p id="email" dir="ltr"></p>
       <p id="plans"></p>
-      <p class="muted">תכנון הטיולים עדיין בבנייה.</p>
       <p><a href="#request">תכנון טיול</a></p>
       <button id="signout" class="ghost">התנתקות</button>
     </section>
@@ -42,9 +41,21 @@
         </fieldset>
         <label>עוד משהו שחשוב לכם?<textarea name="wishes" rows="2" maxlength="300"></textarea></label>
         <ul id="problems" role="alert" hidden></ul>
-        <p id="sent" role="status" hidden>הפרטים מלאים. תכנון הטיול עדיין בבנייה, ולכן שום דבר לא נשלח ולא נספר.</p>
-        <button>המשך</button>
+        <p class="muted">התכנון נעשה בעזרת בינה מלאכותית ונמשך כמה דקות. הפרטים נשלחים לשרת ול-Claude.</p>
+        <button>תכננו לנו טיול</button>
       </form>
+      <div id="planning" hidden>
+        <p id="progress" role="status"></p>
+        <p class="muted">זה נמשך כמה דקות. אל תסגרו ואל תרעננו את הדף.</p>
+      </div>
+      <div id="plan" hidden></div>
+      <button id="again" class="ghost" type="button" hidden>חזרה לטופס</button>
+      <p><a href="#home">חזרה</a></p>
+    </section>
+    <section class="card" data-screen="payment" hidden>
+      <h1>בבנייה</h1>
+      <p>תכנוני הטיול החינם נגמרו. רוצים עוד? כתבו אל:</p>
+      <p dir="ltr"><a href="mailto:missshlomi@gmail.com">missshlomi@gmail.com</a></p>
       <p><a href="#home">חזרה</a></p>
     </section>
     <footer><a href="about.html">על האפליקציה</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a></footer>
